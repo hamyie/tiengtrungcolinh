@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Học tiếng Trung cùng cô Linh – Tiếng Trung Sơ Cấp &amp; HSK 1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#f4f7fb;
+  --ink:#0b1f44;
+  --muted:#4c5d7c;
+  --navy:#0c234d;
+  --navy2:#163d82;
+  --gold:#f0b94d;
+  --gold-soft:#fff7e6;
+  --card:#ffffff;
+  --line:#dce4f2;
+  --tint:#e8effa;
+  --shadow:0 10px 30px -12px rgba(12,35,77,.12);
+  --shadow-lg:0 20px 45px -15px rgba(12,35,77,.2);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#091428;
+    --ink:#edf2ff;
+    --muted:#9fb0cf;
+    --navy:#132c5c;
+    --navy2:#7ca6f5;
+    --gold:#f3c25b;
+    --gold-soft:rgba(243,194,91,.12);
+    --card:#102244;
+    --line:#203661;
+    --tint:#152b54;
+    --shadow:0 12px 30px -12px rgba(0,0,0,.45);
+    --shadow-lg:0 24px 48px -16px rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,sans-serif;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+.top{
+  background:linear-gradient(135deg,#091b3c 0%,#0f2a5c 58%,#173d82 100%);
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+}
+.top::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 82% 24%,rgba(240,185,77,.18),transparent 42%),
+             radial-gradient(circle at 12% 85%,rgba(122,165,240,.14),transparent 45%);
+  pointer-events:none;
+}
+.nav-bar{
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:rgba(11,28,60,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 0;
+  gap:16px;
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  font-weight:800;
+  font-size:1.08rem;
+}
+.brand-badge{
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  background:var(--gold);
+  color:#0b1f44;
+  font-family:"Noto Serif SC",serif;
+  font-size:1.1rem;
+  font-weight:700;
+}
+.nav-links{display:flex;gap:22px;flex-wrap:wrap;align-items:center;font-size:.94rem}
+.nav-links a{text-decoration:none;color:rgba(255,255,255,.86);font-weight:500}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{
+  padding:8px 15px;
+  border-radius:8px;
+  background:rgba(240,185,77,.16);
+  border:1px solid rgba(240,185,77,.45);
+  color:var(--gold)!important;
+  font-weight:700!important;
+}
+
+.hero{
+  position:relative;
+  display:grid;
+  grid-template-columns:1.25fr .95fr;
+  gap:44px;
+  align-items:center;
+  padding:56px 0 76px;
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 14px;
+  border-radius:999px;
+  background:rgba(240,185,77,.15);
+  border:1px solid rgba(240,185,77,.35);
+  color:#ffd67d;
+  font-size:.84rem;
+  font-weight:600;
+  margin-bottom:16px;
+}
+h1{
+  font-size:clamp(2.25rem,5.4vw,3.65rem);
+  line-height:1.12;
+  margin:0 0 18px;
+  font-weight:800;
+  letter-spacing:-.025em;
+}
+.hero p{font-size:1.08rem;color:rgba(255,255,255,.88);max-width:48ch;margin:0 0 28px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:13px 24px;
+  border-radius:11px;
+  font-weight:700;
+  font-size:.98rem;
+  text-decoration:none;
+  background:var(--gold);
+  color:#0b1f44;
+  border:0;
+  cursor:pointer;
+  box-shadow:0 8px 20px -6px rgba(240,185,77,.55);
+}
+.btn.alt{
+  background:rgba(255,255,255,.06);
+  color:#fff;
+  border:1.5px solid rgba(255,255,255,.35);
+  box-shadow:none;
+}
+.hero-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-top:34px;
+  padding-top:24px;
+  border-top:1px solid rgba(255,255,255,.14);
+}
+.stat-box strong{display:block;font-size:1.3rem;font-weight:800;color:var(--gold)}
+.stat-box span{font-size:.84rem;color:rgba(255,255,255,.78)}
+
+.hero-visual{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:22px;
+  padding:30px 24px;
+  text-align:center;
+  backdrop-filter:blur(8px);
+  box-shadow:var(--shadow-lg);
+}
+.zh{font-family:"Noto Serif SC","Songti SC",serif;font-weight:700}
+.hanzi{font-size:clamp(5.5rem,14vw,8.5rem);line-height:1.05;color:var(--gold)}
+.hanzi-pin{font-size:1.15rem;font-weight:700;color:#fff;margin-top:8px}
+.hanzi-sub{font-size:.92rem;color:rgba(255,255,255,.78);margin-top:4px}
+.sample-pill{
+  margin-top:18px;
+  padding:12px 14px;
+  border-radius:12px;
+  background:rgba(9,20,40,.45);
+  border:1px solid rgba(255,255,255,.12);
+  font-size:.9rem;
+  color:#eaf0ff;
+}
+
+section{padding:72px 0}
+.sec-head{margin-bottom:34px}
+h2{font-size:clamp(1.65rem,3.4vw,2.15rem);margin:0 0 8px;color:var(--navy2);font-weight:800}
+.sub{color:var(--muted);margin:0;max-width:62ch;font-size:1rem}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:24px;
+  box-shadow:var(--shadow);
+}
+.card h3{margin:0 0 8px;font-size:1.15rem;font-weight:700}
+.card p{margin:0;color:var(--muted);font-size:.96rem}
+.benefit .n{
+  display:inline-grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  border-radius:11px;
+  background:var(--gold-soft);
+  border:1px solid rgba(240,185,77,.45);
+  color:var(--navy2);
+  font-weight:800;
+  font-size:1.05rem;
+  margin-bottom:4px;
+}
+
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:16px;counter-reset:s}
+.steps li{
+  counter-increment:s;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:5px solid var(--navy2);
+  border-radius:14px;
+  padding:20px 24px;
+  box-shadow:var(--shadow);
+}
+.steps b{display:block;font-size:1.1rem;color:var(--ink);margin-bottom:6px}
+.steps b::before{content:"Giai đoạn " counter(s) ": ";color:var(--navy2);font-weight:800}
+.steps span{color:var(--muted);font-size:.96rem}
+
+.learn{background:var(--tint);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{
+  font:inherit;
+  font-size:.9rem;
+  font-weight:600;
+  padding:7px 16px;
+  border-radius:999px;
+  border:1.5px solid var(--navy2);
+  background:var(--card);
+  color:var(--navy2);
+  cursor:pointer;
+}
+.chips button[aria-pressed="true"]{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+.search-box input{
+  font:inherit;
+  font-size:.92rem;
+  padding:8px 14px;
+  border-radius:10px;
+  border:1.5px solid var(--line);
+  background:var(--card);
+  color:var(--ink);
+  min-width:210px;
+}
+
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.w{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:16px 18px;
+  position:relative;
+  box-shadow:var(--shadow);
+}
+.w .tag{
+  display:inline-block;
+  font-size:.75rem;
+  font-weight:700;
+  padding:2px 9px;
+  border-radius:999px;
+  background:var(--tint);
+  color:var(--navy2);
+  margin-bottom:8px;
+}
+.w .h{font-size:2rem;line-height:1.25;margin-bottom:2px}
+.w .p{color:var(--navy2);font-weight:700;font-size:.98rem}
+.w .v{color:var(--muted);font-size:.94rem;margin-top:2px}
+.w button{
+  position:absolute;
+  top:12px;
+  right:12px;
+  font:inherit;
+  font-size:.8rem;
+  font-weight:700;
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--navy2);
+  border-radius:8px;
+  padding:4px 10px;
+  cursor:pointer;
+}
+.w button:hover{background:var(--gold);color:#0b1f44;border-color:var(--gold)}
+.w .x{top:auto;bottom:12px;background:none;border:0;color:var(--muted);text-decoration:underline;padding:2px 6px}
+.empty-msg{
+  grid-column:1/-1;
+  text-align:center;
+  padding:28px;
+  background:var(--card);
+  border-radius:14px;
+  border:1px dashed var(--line);
+  color:var(--muted);
+}
+
+.admin{
+  margin-top:32px;
+  background:var(--card);
+  border:2px dashed var(--navy2);
+  border-radius:16px;
+  padding:22px;
+}
+.admin h3{margin:0 0 10px}
+.admin input,.admin textarea{
+  width:100%;
+  font:inherit;
+  padding:9px 12px;
+  margin:0 0 8px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--ink);
+}
+.admin .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.admin .btn{border:0;cursor:pointer;font:inherit;font-weight:700}
+
+details{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px 20px;
+  margin-bottom:12px;
+  box-shadow:var(--shadow);
+}
+summary{cursor:pointer;font-weight:700;font-size:1.02rem;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.3rem;font-weight:700;color:var(--navy2)}
+details[open] summary::after{content:"−"}
+details p{margin:10px 0 0;color:var(--muted);font-size:.96rem}
+
+.cta{
+  background:linear-gradient(135deg,#091b3c 0%,#0f2a5c 60%,#18418a 100%);
+  color:#fff;
+  border-radius:22px;
+  padding:48px 28px;
+  text-align:center;
+  box-shadow:var(--shadow-lg);
+}
+.cta h2{color:#fff;margin-bottom:10px}
+.cta p{color:rgba(255,255,255,.88);max-width:52ch;margin:0 auto 24px}
+.contact-links{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.contact-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 16px;
+  border-radius:10px;
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.22);
+  color:#fff;
+  text-decoration:none;
+  font-size:.94rem;
+  font-weight:600;
+}
+
+footer{
+  background:#091836;
+  color:rgba(255,255,255,.8);
+  padding:28px 0;
+  text-align:center;
+  font-size:.9rem;
+  padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));
+}
+.hidden{display:none!important}
+
+@media (max-width:780px){
+  .hero{grid-template-columns:1fr;padding:40px 0 56px;gap:32px}
+  .nav-links{gap:12px;font-size:.86rem}
+  .hero-stats{grid-template-columns:repeat(3,1fr);gap:10px}
+}
+</style>
+</head>
+<body>
+
+<div class="nav-bar">
+  <div class="wrap">
+    <nav aria-label="Menu chính">
+      <a class="brand" href="#">
+        <span class="brand-badge">汉</span>
+        <span>Cô Linh · Tiếng Trung</span>
+      </a>
+      <div class="nav-links">
+        <a href="#vi-sao">Vì sao chọn cô</a>
+        <a href="#lo-trinh">Lộ trình HSK 2</a>
+        <a href="#tu-vung">Từ vựng HSK 1</a>
+        <a href="#hoi-dap">Hỏi đáp</a>
+        <a class="nav-cta" href="#lien-he">Đăng ký học thử</a>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<div class="top">
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <div class="eyebrow">Lớp sơ cấp từ con số 0 · Pinyin → HSK 1 → HSK 2</div>
+        <h1>Nói được tiếng Trung từ những buổi đầu tiên</h1>
+        <p>Học tiếng Trung sơ cấp bài bản cùng cô Linh: chuẩn 4 thanh điệu Pinyin, nhớ chữ Hán logic, luyện phản xạ giao tiếp ứng dụng ngay.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#lien-he" data-contact>Đăng ký học thử</a>
+          <a class="btn alt" href="#tu-vung">Xem từ vựng HSK 1</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box"><strong>HSK 1</strong><span>98 từ nền tảng</span></div>
+          <div class="stat-box"><strong>0 → HSK 2</strong><span>Lộ trình rõ ràng</span></div>
+          <div class="stat-box"><strong>1 kèm / nhóm nhỏ</strong><span>Sửa phát âm trực tiếp</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hanzi zh" aria-hidden="true">汉</div>
+        <div class="hanzi-pin">Hànyǔ (汉语)</div>
+        <div class="hanzi-sub">Tiếng Trung sơ cấp · Giao tiếp &amp; HSK 2</div>
+        <div class="sample-pill">
+          <span class="zh" style="font-size:1.15rem;color:#ffd67d">你好，我们一起学汉语吧！</span><br>
+          <span style="font-size:.84rem;color:#c7d5f2">nǐ hǎo, wǒmen yìqǐ xué hànyǔ ba! · Xin chào, cùng học tiếng Trung nhé!</span>
+        </div>
+      </div>
+    </header>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="vi-sao">
+    <div class="sec-head">
+      <h2>Vì sao học cùng cô Linh?</h2>
+      <p class="sub">Thiết kế riêng cho người mới bắt đầu hoặc từng học nhưng mất gốc, ngại nói và phát âm chưa chuẩn.</p>
+    </div>
+    <div class="grid">
+      <article class="card benefit">
+        <div class="n">01</div>
+        <h3>Phát âm chuẩn ngay từ đầu</h3>
+        <p>Rèn kỹ Pinyin, 4 thanh điệu và quy tắc biến điệu để tránh sai thanh ngay từ gốc.</p>
+      </article>
+      <article class="card benefit">
+        <div class="n">02</div>
+        <h3>Cô sửa lỗi từng buổi</h3>
+        <p>Luyện nói và đọc mẫu câu thường xuyên, nhận xét trực tiếp cách phát âm và dùng từ.</p>
+      </article>
+      <article class="card benefit">
+        <div class="n">03</div>
+        <h3>Lộ trình HSK 2 mạch lạc</h3>
+        <p>Chia chặng rõ từ Pinyin đến HSK 1 và HSK 2, dễ theo dõi tiến độ từng tuần.</p>
+      </article>
+      <article class="card benefit">
+        <div class="n">04</div>
+        <h3>Kho từ vựng ôn tập mọi lúc</h3>
+        <p>Cập nhật từ vựng theo chủ đề kèm nghe phát âm ngay trên web để tự ôn bất cứ khi nào.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="lo-trinh">
+    <div class="sec-head">
+      <h2>Lộ trình học HSK 2</h2>
+      <p class="sub">Kéo dài khoảng 1,5–2 tháng (15–20 buổi), nâng vốn từ lên ~300 từ và giao tiếp đời sống tự nhiên.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <b>Củng cố nền HSK 1 &amp; khởi động (Tuần 1)</b>
+        <span>Ôn nhanh từ vựng, 4 thanh điệu, trật tự câu cơ bản và làm quen cách học cụm từ theo chủ đề (gia đình, thời tiết, công việc, mua sắm).</span>
+      </li>
+      <li>
+        <b>Từ vựng &amp; ngữ pháp trọng tâm (Tuần 2–5)</b>
+        <span>Học ~150 từ mới qua hội thoại tình huống và nắm chắc cấu trúc so sánh (比, 最), thì tiếp diễn/trải nghiệm (正在, ……过, 要……了), bổ ngữ kết quả/mức độ và câu phức (因为……所以……, 虽然……但是……).</span>
+      </li>
+      <li>
+        <b>Luyện phản xạ giao tiếp &amp; giải đề HSK 2 (Tuần 6–8)</b>
+        <span>Luyện nói theo chủ đề, chỉnh ngữ điệu khi đọc đoạn văn ngắn và giải đề mẫu bấm giờ (60 câu Nghe – Đọc trong 55 phút) để chốt kiến thức.</span>
+      </li>
+    </ol>
+  </section>
+</main>
+
+<section id="tu-vung" class="learn">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Kho từ vựng HSK 1</h2>
+      <p class="sub">Lọc theo chủ đề hoặc tìm nhanh từ vựng HSK 1, bấm "Nghe" để nghe phát âm tiếng Trung chuẩn.</p>
+    </div>
+    <div class="toolbar">
+      <div class="chips" id="chips" role="group" aria-label="Chủ đề"></div>
+      <div class="search-box">
+        <input id="search" type="search" placeholder="Tìm chữ Hán, Pinyin, nghĩa..." aria-label="Tìm từ vựng">
+      </div>
+    </div>
+    <div class="words" id="words"></div>
+
+    <div class="admin hidden" id="admin">
+      <h3>Quản lý từ vựng (chỉ cô Linh thấy)</h3>
+      <div class="row">
+        <input id="ah" placeholder="Chữ Hán">
+        <input id="ap" placeholder="Pinyin">
+        <input id="av" placeholder="Nghĩa tiếng Việt">
+        <input id="at" placeholder="Chủ đề (vd: Chào hỏi)">
+      </div>
+      <button class="btn" id="add">Thêm từ</button>
+      <p style="margin:16px 0 6px"><b>Hoặc thêm nhiều từ:</b> mỗi dòng một từ, ngăn cách bằng dấu |, cột 4 là chủ đề (không bắt buộc)</p>
+      <textarea id="bulk" rows="4" placeholder="你好 | nǐ hǎo | Xin chào | Chào hỏi"></textarea>
+      <button class="btn" id="addbulk">Thêm nhiều từ</button>
+      <h3 style="margin-top:20px">Thông tin liên hệ</h3>
+      <input id="cz" placeholder="Số Zalo (vd: 0986897605)">
+      <input id="cf" placeholder="Link Facebook (bắt đầu bằng https://)">
+      <input id="ce" placeholder="Email">
+      <button class="btn" id="savec">Lưu liên hệ</button>
+      <p id="amsg" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section id="hoi-dap">
+    <div class="sec-head">
+      <h2>Câu hỏi thường gặp</h2>
+      <p class="sub">Những thắc mắc phổ biến trước khi bắt đầu học tiếng Trung sơ cấp.</p>
+    </div>
+    <details>
+      <summary>Chưa biết gì có học được không?</summary>
+      <p>Được. Lớp sơ cấp bắt đầu từ con số 0, học Pinyin và 4 thanh điệu kỹ trước khi đi sâu vào chữ Hán và hội thoại.</p>
+    </details>
+    <details>
+      <summary>Học bằng hình thức nào, bao lâu một buổi?</summary>
+      <p>Bạn nhắn trực tiếp cho cô Linh qua Zalo hoặc Facebook để được tư vấn hình thức học, khung giờ và học phí phù hợp.</p>
+    </details>
+    <details>
+      <summary>Hoàn thành lộ trình đạt trình độ nào?</summary>
+      <p>Lộ trình sơ cấp hướng tới chuẩn HSK 2, giúp bạn hiểu và giao tiếp các tình huống quen thuộc hằng ngày cũng như làm quen cấu trúc đề HSK 2.</p>
+    </details>
+  </section>
+
+  <section id="lien-he">
+    <div class="cta">
+      <h2>Đăng ký học thử cùng cô Linh</h2>
+      <p>Nhắn cô để nhận tư vấn lộ trình, lịch học và xếp buổi học thử miễn phí.</p>
+      <p style="margin-bottom:0">
+        <a class="btn" id="zl" href="#lien-he">Nhắn Zalo cô Linh ngay</a>
+      </p>
+      <div class="contact-links" id="cinfo"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Cô Linh – Tiếng Trung sơ cấp &amp; Luyện thi HSK 2</div>
+</footer>
+
+<script id="app-data" type="application/json">{"words": [{"h": "你好", "p": "nǐ hǎo", "v": "Xin chào", "t": "Chào hỏi"}, {"h": "谢谢", "p": "xièxie", "v": "Cảm ơn", "t": "Chào hỏi"}, {"h": "不客气", "p": "bú kèqi", "v": "Đừng khách sáo / Không có gì", "t": "Chào hỏi"}, {"h": "再见", "p": "zàijiàn", "v": "Tạm biệt", "t": "Chào hỏi"}, {"h": "对不起", "p": "duìbuqǐ", "v": "Xin lỗi", "t": "Chào hỏi"}, {"h": "没关系", "p": "méi guānxi", "v": "Không sao đâu", "t": "Chào hỏi"}, {"h": "我", "p": "wǒ", "v": "Tôi / Mình", "t": "Đại từ"}, {"h": "你", "p": "nǐ", "v": "Bạn / Cậu", "t": "Đại từ"}, {"h": "他", "p": "tā", "v": "Anh ấy / Ông ấy", "t": "Đại từ"}, {"h": "她", "p": "tā", "v": "Cô ấy / Bà ấy", "t": "Đại từ"}, {"h": "我们", "p": "wǒmen", "v": "Chúng tôi / Chúng ta", "t": "Đại từ"}, {"h": "这", "p": "zhè", "v": "Đây / Này", "t": "Đại từ"}, {"h": "那", "p": "nà", "v": "Kia / Đó", "t": "Đại từ"}, {"h": "哪", "p": "nǎ", "v": "Nào / Đâu", "t": "Đại từ"}, {"h": "谁", "p": "shéi", "v": "Ai", "t": "Đại từ"}, {"h": "什么", "p": "shénme", "v": "Cái gì / Gì", "t": "Đại từ"}, {"h": "多少", "p": "duōshao", "v": "Bao nhiêu", "t": "Đại từ"}, {"h": "几", "p": "jǐ", "v": "Mấy", "t": "Đại từ"}, {"h": "怎么", "p": "zěnme", "v": "Làm sao / Thế nào", "t": "Đại từ"}, {"h": "怎么样", "p": "zěnmeyàng", "v": "Ra sao / Thế nào", "t": "Đại từ"}, {"h": "老师", "p": "lǎoshī", "v": "Giáo viên / Thầy cô", "t": "Trường học"}, {"h": "学生", "p": "xuésheng", "v": "Học sinh / Sinh viên", "t": "Trường học"}, {"h": "学习", "p": "xuéxí", "v": "Học tập", "t": "Trường học"}, {"h": "学校", "p": "xuéxiào", "v": "Trường học", "t": "Trường học"}, {"h": "汉语", "p": "hànyǔ", "v": "Tiếng Hán / Tiếng Trung", "t": "Trường học"}, {"h": "书", "p": "shū", "v": "Sách", "t": "Trường học"}, {"h": "名字", "p": "míngzi", "v": "Tên", "t": "Cá nhân"}, {"h": "叫", "p": "jiào", "v": "Gọi là / Tên là", "t": "Cá nhân"}, {"h": "是", "p": "shì", "v": "Là / Đúng là", "t": "Động từ"}, {"h": "有", "p": "yǒu", "v": "Có", "t": "Động từ"}, {"h": "在", "p": "zài", "v": "Ở / Đang (ở)", "t": "Động từ"}, {"h": "去", "p": "qù", "v": "Đi", "t": "Di chuyển"}, {"h": "来", "p": "lái", "v": "Đến", "t": "Di chuyển"}, {"h": "回", "p": "huí", "v": "Quay về / Về", "t": "Di chuyển"}, {"h": "住", "p": "zhù", "v": "Ở / Sống tại", "t": "Di chuyển"}, {"h": "吃", "p": "chī", "v": "Ăn", "t": "Ăn uống"}, {"h": "喝", "p": "hē", "v": "Uống", "t": "Ăn uống"}, {"h": "水", "p": "shuǐ", "v": "Nước", "t": "Ăn uống"}, {"h": "茶", "p": "chá", "v": "Trà", "t": "Ăn uống"}, {"h": "米饭", "p": "mǐfàn", "v": "Cơm", "t": "Ăn uống"}, {"h": "菜", "p": "cài", "v": "Món ăn / Rau", "t": "Ăn uống"}, {"h": "苹果", "p": "píngguǒ", "v": "Táo", "t": "Ăn uống"}, {"h": "家人", "p": "jiārén", "v": "Người nhà / Gia đình", "t": "Gia đình & bạn bè"}, {"h": "家", "p": "jiā", "v": "Nhà / Gia đình", "t": "Gia đình & bạn bè"}, {"h": "爸爸", "p": "bàba", "v": "Bố / Ba", "t": "Gia đình & bạn bè"}, {"h": "妈妈", "p": "māma", "v": "Mẹ / Má", "t": "Gia đình & bạn bè"}, {"h": "儿子", "p": "érzi", "v": "Con trai", "t": "Gia đình & bạn bè"}, {"h": "女儿", "p": "nǚ'ér", "v": "Con gái", "t": "Gia đình & bạn bè"}, {"h": "朋友", "p": "péngyou", "v": "Bạn bè", "t": "Gia đình & bạn bè"}, {"h": "先生", "p": "xiānsheng", "v": "Ông / Ngài / Anh", "t": "Gia đình & bạn bè"}, {"h": "小姐", "p": "xiǎojie", "v": "Cô / Tiểu thư", "t": "Gia đình & bạn bè"}, {"h": "时间", "p": "shíjiān", "v": "Thời gian", "t": "Thời gian"}, {"h": "今天", "p": "jīntiān", "v": "Hôm nay", "t": "Thời gian"}, {"h": "明天", "p": "míngtiān", "v": "Ngày mai", "t": "Thời gian"}, {"h": "昨天", "p": "zuótiān", "v": "Hôm qua", "t": "Thời gian"}, {"h": "现在", "p": "xiànzài", "v": "Bây giờ", "t": "Thời gian"}, {"h": "点", "p": "diǎn", "v": "Giờ", "t": "Thời gian"}, {"h": "分钟", "p": "fēnzhōng", "v": "Phút", "t": "Thời gian"}, {"h": "年", "p": "nián", "v": "Năm", "t": "Thời gian"}, {"h": "月", "p": "yuè", "v": "Tháng", "t": "Thời gian"}, {"h": "号", "p": "hào", "v": "Ngày (trong tháng) / Số", "t": "Thời gian"}, {"h": "星期", "p": "xīngqī", "v": "Tuần / Thứ", "t": "Thời gian"}, {"h": "大", "p": "dà", "v": "Lớn / To", "t": "Tính từ"}, {"h": "小", "p": "xiǎo", "v": "Nhỏ / Bé", "t": "Tính từ"}, {"h": "好", "p": "hǎo", "v": "Tốt / Đẹp / Khỏe", "t": "Tính từ"}, {"h": "多", "p": "duō", "v": "Nhiều", "t": "Tính từ"}, {"h": "少", "p": "shǎo", "v": "Ít", "t": "Tính từ"}, {"h": "热", "p": "rè", "v": "Nóng", "t": "Tính từ"}, {"h": "冷", "p": "lěng", "v": "Lạnh", "t": "Tính từ"}, {"h": "漂亮", "p": "piàoliang", "v": "Đẹp / Xinh đẹp", "t": "Tính từ"}, {"h": "高兴", "p": "gāoxìng", "v": "Vui / Vui vẻ", "t": "Tính từ"}, {"h": "喜欢", "p": "xǐhuan", "v": "Thích", "t": "Động từ"}, {"h": "想", "p": "xiǎng", "v": "Muốn / Nhớ / Nghĩ", "t": "Động từ"}, {"h": "认识", "p": "rènshi", "v": "Biết / Quen biết", "t": "Động từ"}, {"h": "看见", "p": "kànjiàn", "v": "Nhìn thấy", "t": "Động từ"}, {"h": "听", "p": "tīng", "v": "Nghe", "t": "Động từ"}, {"h": "说", "p": "shuō", "v": "Nói", "t": "Động từ"}, {"h": "读", "p": "dú", "v": "Đọc", "t": "Động từ"}, {"h": "写", "p": "xiě", "v": "Viết", "t": "Động từ"}, {"h": "买", "p": "mǎi", "v": "Mua", "t": "Mua sắm"}, {"h": "钱", "p": "qián", "v": "Tiền", "t": "Mua sắm"}, {"h": "块", "p": "kuài", "v": "Tệ / Đồng (khẩu ngữ)", "t": "Mua sắm"}, {"h": "东西", "p": "dōngxi", "v": "Đồ đạc / Thứ", "t": "Mua sắm"}, {"h": "衣服", "p": "yīfu", "v": "Quần áo", "t": "Mua sắm"}, {"h": "医院", "p": "yīyuàn", "v": "Bệnh viện", "t": "Địa điểm"}, {"h": "饭店", "p": "fàndiàn", "v": "Nhà hàng / Khách sạn", "t": "Địa điểm"}, {"h": "商店", "p": "shāngdiàn", "v": "Cửa hàng", "t": "Địa điểm"}, {"h": "飞机", "p": "fēijī", "v": "Máy bay", "t": "Giao thông"}, {"h": "出租车", "p": "chūzūchē", "v": "Xe taxi", "t": "Giao thông"}, {"h": "天气", "p": "tiānqì", "v": "Thời tiết", "t": "Thời tiết"}, {"h": "猫", "p": "māo", "v": "Mèo", "t": "Động vật"}, {"h": "狗", "p": "gǒu", "v": "Chó", "t": "Động vật"}, {"h": "电脑", "p": "diànnǎo", "v": "Máy tính", "t": "Đồ vật"}, {"h": "电视", "p": "diànshì", "v": "Ti vi", "t": "Đồ vật"}, {"h": "电影", "p": "diànyǐng", "v": "Phim / Điện ảnh", "t": "Giải trí"}, {"h": "睡觉", "p": "shuìjiào", "v": "Ngủ", "t": "Sinh hoạt"}, {"h": "工作", "p": "gōngzuò", "v": "Làm việc / Công việc", "t": "Công việc"}, {"h": "医生", "p": "yīshēng", "v": "Bác sĩ", "t": "Nghề nghiệp"}], "contact": {"zalo": "0986897605", "fb": "https://www.facebook.com/linhnguyenkhanh11", "email": ""}}</script>
+
+<script>
+const STORAGE_KEY="co_linh_tieng_trung_hsk1_v1";
+const defaultData=JSON.parse(document.getElementById("app-data").textContent);
+let D=defaultData;
+try{
+  const saved=localStorage.getItem(STORAGE_KEY);
+  if(saved){
+    const parsed=JSON.parse(saved);
+    if(parsed&&Array.isArray(parsed.words)&&parsed.words.length){
+      D={
+        words:parsed.words,
+        contact:Object.assign({},defaultData.contact,parsed.contact||{})
+      };
+    }
+  }
+}catch(e){}
+
+let topic="Tất cả",queryText="",canEdit=false;
+const $=id=>document.getElementById(id);
+
+function render(){
+  const topics=["Tất cả",...new Set(D.words.map(w=>w.t).filter(Boolean))];
+  if(!topics.includes(topic))topic="Tất cả";
+  $("chips").textContent="";
+  topics.forEach(t=>{
+    const b=document.createElement("button");
+    b.type="button";
+    b.textContent=t;
+    b.setAttribute("aria-pressed",String(t===topic));
+    b.onclick=()=>{topic=t;render()};
+    $("chips").appendChild(b);
+  });
+
+  $("words").textContent="";
+  const q=queryText.trim().toLowerCase();
+  const filtered=D.words.filter((w,i)=>{
+    w._idx=i;
+    const matchTopic=topic==="Tất cả"||w.t===topic;
+    const matchQuery=!q||
+      String(w.h||"").toLowerCase().includes(q)||
+      String(w.p||"").toLowerCase().includes(q)||
+      String(w.v||"").toLowerCase().includes(q)||
+      String(w.t||"").toLowerCase().includes(q);
+    return matchTopic&&matchQuery;
+  });
+
+  if(!filtered.length){
+    const empty=document.createElement("div");
+    empty.className="empty-msg";
+    empty.textContent="Không tìm thấy từ vựng phù hợp. Thử chọn chủ đề khác hoặc xóa từ khóa tìm kiếm nhé.";
+    $("words").appendChild(empty);
+  }else{
+    filtered.forEach(w=>{
+      const i=w._idx;
+      const c=document.createElement("div");c.className="w";
+      if(w.t){
+        const tag=document.createElement("span");
+        tag.className="tag";
+        tag.textContent=w.t;
+        c.appendChild(tag);
+      }
+      const h=document.createElement("div");h.className="h zh";h.textContent=w.h;
+      const p=document.createElement("div");p.className="p";p.textContent=w.p;
+      const v=document.createElement("div");v.className="v";v.textContent=w.v;
+      c.append(h,p,v);
+      if("speechSynthesis" in window){
+        const s=document.createElement("button");
+        s.type="button";
+        s.textContent="Nghe";
+        s.onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w.h);u.lang="zh-CN";u.rate=.82;speechSynthesis.speak(u)}catch(e){}};
+        c.appendChild(s);
+      }
+      if(canEdit){
+        const x=document.createElement("button");
+        x.type="button";
+        x.className="x";
+        x.textContent="Xóa";
+        x.onclick=()=>{if(x.dataset.s){D.words.splice(i,1);save()}else{x.dataset.s=1;x.textContent="Bấm lần nữa"}};
+        c.appendChild(x);
+      }
+      $("words").appendChild(c);
+    });
+  }
+
+  const k=D.contact||{},z=String(k.zalo||"").replace(/\D/g,"");
+  $("zl").href=z?"https://zalo.me/"+z:"#lien-he";
+  document.querySelectorAll("[data-contact]").forEach(a=>a.href="#lien-he");
+
+  const box=$("cinfo");
+  box.textContent="";
+  if(z){
+    const zLink=document.createElement("a");
+    zLink.className="contact-pill";
+    zLink.href="https://zalo.me/"+z;
+    zLink.target="_blank";
+    zLink.rel="noopener";
+    zLink.textContent="Zalo: "+k.zalo;
+    box.appendChild(zLink);
+  }
+  if(String(k.fb||"").startsWith("https://")){
+    const fLink=document.createElement("a");
+    fLink.className="contact-pill";
+    fLink.href=k.fb;
+    fLink.target="_blank";
+    fLink.rel="noopener";
+    fLink.textContent="Facebook cô Linh";
+    box.appendChild(fLink);
+  }
+  if(k.email){
+    const eLink=document.createElement("a");
+    eLink.className="contact-pill";
+    eLink.href="mailto:"+k.email;
+    eLink.textContent="Email: "+k.email;
+    box.appendChild(eLink);
+  }
+  if(!box.childNodes.length){
+    box.textContent="Cô Linh đang cập nhật thông tin liên hệ.";
+  }
+}
+
+function save(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(D));
+    $("amsg").textContent="Đã lưu thay đổi trên trình duyệt này.";
+    render();
+  }catch(e){
+    $("amsg").textContent="Chưa lưu được, bạn thử lại nhé.";
+  }
+}
+
+$("search").addEventListener("input",e=>{
+  queryText=e.target.value||"";
+  render();
+});
+
+$("add").onclick=()=>{
+  const w={h:$("ah").value.trim(),p:$("ap").value.trim(),v:$("av").value.trim(),t:$("at").value.trim()};
+  if(!w.h||!w.v){$("amsg").textContent="Cần nhập ít nhất chữ Hán và nghĩa.";return}
+  D.words.push(w);
+  $("ah").value="";$("ap").value="";$("av").value="";$("at").value="";
+  save();
+};
+
+$("addbulk").onclick=()=>{
+  let n=0;
+  $("bulk").value.split("\n").forEach(l=>{
+    const a=l.split("|").map(x=>x.trim());
+    if(a[0]&&a[2]){D.words.push({h:a[0],p:a[1]||"",v:a[2],t:a[3]||""});n++}
+  });
+  if(!n){$("amsg").textContent="Chưa có dòng hợp lệ (cần: Hán | Pinyin | Nghĩa).";return}
+  $("bulk").value="";
+  save();
+};
+
+$("savec").onclick=()=>{
+  D.contact={zalo:$("cz").value.trim(),fb:$("cf").value.trim(),email:$("ce").value.trim()};
+  save();
+};
+
+if(location.hash==="#admin"){
+  canEdit=true;
+  $("admin").classList.remove("hidden");
+  const k=D.contact||{};
+  $("cz").value=k.zalo||"";
+  $("cf").value=k.fb||"";
+  $("ce").value=k.email||"";
+}
+
+render();
+</script>
+</body>
+</html>
